@@ -2,17 +2,6 @@
 
 ## Checklist Steps
 
-0. Merge any pending public PRs in our public Github repo
-    * For PRs submitted by customers that have been reviewed and approved and are just waiting to be released - merge the PRs and close them
-    * Rebase our GHE master on the public Github master, pulling in the changes
-    * Fetch then push the public branch to source.datanerd.us
-    ```
-    $ git remote add contributor git://etcetcetc  # add the remote for the user's public fork
-    $ git fetch contributor
-    $ git checkout contributor/branch  # where branch is the name of their banch
-    $ git push origin branch  # where origin is the source.datanerd.us remote
-    ```
-    * Now open a pull request into master from this new branch and merge it
 1. Is the agent ready for release?
     * agent and new functionality has been tested against production, staging, and the EU
       * https://rpm.newrelic.com/accounts/33 (prod) and https://staging.newrelic.com/accounts/10080233/applications (staging) and https://rpm.newrelic.com/accounts/2280439 or https://rpm.eu.newrelic.com/accounts/1948205 (eu) are recommended
