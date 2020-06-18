@@ -26,46 +26,32 @@
     * If a new integration package was release or if one was updated, tag it as well: `git tag v3/integrations/nrelasticsearch-v7/v1.0.0`
       * You can check which integrations need to be released with a git command like this: `git diff --name-only v3.1.0... | grep -v test`
 
-4. Push the code to github.com
-    * Example of pushing master: 
-    ```
-    $ git remote -v
-    github  https://github.com/newrelic/go-agent.git (push)
-    $ git push github master
-    ```
-    * Example of pushing release branch:
-    ```
-    $ git remote -v
-    github  https://github.com/newrelic/go-agent.git (push)
-    $ git push github 1.10.0:master
-    ```
-
-5. Push the release tag to github
+4. Push the release tag
     * Example: `git push github v1.0.0`
     * Also push all integrations tags: `git push github v3/integrations/nrelasticsearch-v7/v1.0.0`
 
-6. Check all of the links in the changelog and godocs.  While they should all have been tested if possible before, some links can't be tested until you have published to GitHub.  
+5. Check all of the links in the changelog and godocs.  While they should all have been tested if possible before, some links can't be tested until you have published to GitHub.  
   * If you find broken links, **DO NOT** just update the links & change commit that the release tag points to - this will break the checksum for the release. Instead, you will need to do a new release with the fixes.
 
-7. Add the release notes to the GitHub release. Go to [Releases > Draft a new release](https://github.com/newrelic/go-agent/releases/new), put in the release notes, and mark it with the tag for the release.
+6. Add the release notes to the GitHub release. Go to [Releases > Draft a new release](https://github.com/newrelic/go-agent/releases/new), put in the release notes, and mark it with the tag for the release.
 
-8. Add the release notes to the New Relic documentation site:
+7. Add the release notes to the New Relic documentation site:
     * copy the notes from [CHANGELOG.md](https://github.com/newrelic/go-agent/blob/master/CHANGELOG.md)
     into a new entry in [go-release-notes](https://docs.newrelic.com/docs/release-notes/agent-release-notes/go-release-notes).  This is most easily done by cloning one of the existing releases pages.
     * **NOTE!** Github relative links won't work on the docs site, so check the links!
 
-9. Send an email to `agent-releases@newrelic.com` with the release notes and the release number.
+8. Send an email to `agent-releases@newrelic.com` with the release notes and the release number.
     * **NOTE!** Github relative links won't work on in the email!
 
-10. Close all public PRs that have just been released!
+9. Close all public PRs that have just been released!
 
-11. Are there new docs staged? (use [the content search for look *Hold for Release* documents](https://docs.newrelic.com/admin/content))  If so tell the `#documentation` `@hero` to release the docs!
+10. Are there new docs staged? (use [the content search for look *Hold for Release* documents](https://docs.newrelic.com/admin/content))  If so tell the `#documentation` `@hero` to release the docs!
 
-12. Update [Angler](https://source.datanerd.us/agents/angler) to include the new supportability metric for the newly released version of the agent.
+11. Update [Angler](https://source.datanerd.us/agents/angler) to include the new supportability metric for the newly released version of the agent.
 
-13. Update RPM agent versions:
+12. Update RPM agent versions:
     * [prod](https://rpm-admin.newrelic.com/admin/system_configurations/327/edit)
     * [staging](https://staging-rpm-admin.newrelic.com/admin/system_configurations/415/edit)
     * [eu](https://rpm-admin.eu.newrelic.com/admin/system_configurations/327/edit)
 
-14. Announce the release in #go-agent slack room to accrue all the emojis.
+13. Announce the release in #go-agent slack room to accrue all the emojis.
