@@ -6,20 +6,21 @@
     * agent and new functionality has been tested against production, staging, and the EU
       * https://rpm.newrelic.com/accounts/33 (prod) and https://staging.newrelic.com/accounts/10080233/applications (staging) and https://rpm.newrelic.com/accounts/2280439 or https://rpm.eu.newrelic.com/accounts/1948205 (eu) are recommended
       * be sure to save notes somewhere of the results of this testing, this way we can go back and review it later if there is an issue with the release
-    * unit tests passing
     * example program runs
       * checking that data appears in the UI wouldn't hurt!
-    * `go vet` clean
-    * `golint ./...` clean
     * `go test -bench=. ./...` - benchmarks do not show regressions
     * Make sure to update the Guide.md, README.md, and docs.newrelic.com for the work you've done.
       * New integrations should be added to [Go agent compatibility and requirements](https://docs.newrelic.com/docs/agents/go-agent/get-started/go-agent-compatibility-requirements) and the [README.md](https://github.com/newrelic/go-agent/blob/master/README.md#integrations)
     * Ensure that any releases of integration packages are noted in the [CHANGELOG.md](https://github.com/newrelic/go-agent/blob/master/CHANGELOG.md) (to avoid running into issues like [this one](https://github.com/newrelic/go-agent/issues/140)
 
-2. Create, review, and merge a branch with these version changes:
+2. Create, review, and merge a branch into the `develop` branch with these version changes:
     * Change the version in [version.go](https://github.com/newrelic/go-agent/blob/master/v3/newrelic/version.go)
     * Add a new section header to the top of [CHANGELOG.md](https://github.com/newrelic/go-agent/blob/master/CHANGELOG.md)
     * Go over the release notes with the PM
+
+4. Open a pull request from the `develop` branch into `master`
+    * Ensure that the tests all pass
+    * Merge the PR into `master`
 
 3. Once the version change has been merged, tag the commit with the prefix "v"
     * Example:  `git tag v1.0.0 9191db2`
