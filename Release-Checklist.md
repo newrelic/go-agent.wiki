@@ -28,8 +28,7 @@
       * You can check which integrations need to be released with a git command like this: `git diff --name-only v3.1.0... | grep -v test`
 
 4. Push the release tag
-    * Example: `git push github v1.0.0`
-    * Also push all integrations tags: `git push github v3/integrations/nrelasticsearch-v7/v1.0.0`
+    * Example: `git push --tags`
 
 5. Check all of the links in the changelog and godocs.  While they should all have been tested if possible before, some links can't be tested until you have published to GitHub.  
     * If you find broken links, **DO NOT** just update the links & change commit that the release tag points to - this will break the checksum for the release. Instead, you will need to do a new release with the fixes.
