@@ -36,8 +36,15 @@
 6. Add the release notes to the GitHub release. Go to [Releases > Draft a new release](https://github.com/newrelic/go-agent/releases/new), put in the release notes, and mark it with the tag for the release.
 
 7. Add the release notes to the New Relic documentation site:
-    * copy the notes from [CHANGELOG.md](https://github.com/newrelic/go-agent/blob/master/CHANGELOG.md)
-    into a new entry in [go-release-notes](https://docs.newrelic.com/docs/release-notes/agent-release-notes/go-release-notes).  This is most easily done by cloning one of the existing releases pages.
+    * find or check out the [docs-website repository](https://github.com/newrelic/docs-website).
+    * copy the previous version's release notes file to a new file. You'll see the files in `/src/content/docs/release-notes/agent-release-notes/go-release-notes/`. Name it appropriately. For example, to release the v3.11.0 agent, we copied the go-agent-3100.mdx file to a new go-agent-3110.mdx file.
+    * edit the new file, changing the version number in the metadata at the top, and replacing the content below with the new Release Notes markdown text.
+    * Commit changes to a new branch and make a PR: 
+      * `git co -b go-agent-release-v<version_number>`
+      * `git add <the_new_file>`
+      * `git commit -m "Release notes for Go Agent v<version_number>"`
+      * `git push <your remote> go-agent-release-v<version_number>`
+      * Open up a new PR using the browser link that git provides. Follow the instructions given to you in the Documentation team's PR template.
     * **NOTE!** Github relative links won't work on the docs site, so check the links!
 
 8. Send an email to `agent-releases@newrelic.com` with the release notes and the release number.
@@ -55,3 +62,5 @@
     * [eu](https://rpm-admin.eu.newrelic.com/admin/system_configurations/327/edit)
 
 13. Announce the release in #go-agent slack room to accrue all the emojis.
+
+14. Monitor use of the new agent using the [Go Agent Angler dashboard](https://insights.newrelic.com/accounts/33/dashboards/841453?query=SELECT%20uniqueCount(account_id)%20from%20Supportability%20where%20name%20like%20%27Supportability%2FGo%2FVersion%2F%25%27%20FACET%20name%20limit%201000&source_id=33).
