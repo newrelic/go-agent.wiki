@@ -2,68 +2,45 @@
 
 ## Checklist Steps
 
-1. Is the agent ready for release?
-    * agent and new functionality has been tested against production, staging, and the EU
-      * https://rpm.newrelic.com/accounts/33 (prod) and https://staging.newrelic.com/accounts/10080233/applications (staging) and https://rpm.newrelic.com/accounts/2280439 or https://rpm.eu.newrelic.com/accounts/1948205 (eu) are recommended
-      * be sure to save notes somewhere of the results of this testing, this way we can go back and review it later if there is an issue with the release
-    * example program runs
-      * checking that data appears in the UI wouldn't hurt!
-    * `go test -bench=. ./...` - benchmarks do not show regressions
-    * Make sure to update the Guide.md, README.md, and docs.newrelic.com for the work you've done.
-      * New integrations should be added to [Go agent compatibility and requirements](https://docs.newrelic.com/docs/agents/go-agent/get-started/go-agent-compatibility-requirements) and the [README.md](https://github.com/newrelic/go-agent/blob/master/README.md#integrations)
-    * Ensure that any releases of integration packages are noted in the [CHANGELOG.md](https://github.com/newrelic/go-agent/blob/master/CHANGELOG.md) (to avoid running into issues like [this one](https://github.com/newrelic/go-agent/issues/140)
+### Track the release ###
+Is there a release issue in GitHub Issues? If not, make one.
 
-2. Create, review, and merge a branch into the `develop` branch with these version changes:
-    * Change the version in [version.go](https://github.com/newrelic/go-agent/blob/master/v3/newrelic/version.go)
+### Pre-release Checks ###
+* Ensure any new functionality has been tested against our regions: production, staging, and the EU. Save notes of the results of this testing in the release GitHub issue for later review. Here are good accounts to use:
+    * https://rpm.newrelic.com/accounts/33 (production)
+    * https://staging.newrelic.com/accounts/10080233/applications (staging)
+    * https://rpm.newrelic.com/accounts/2280439 or https://rpm.eu.newrelic.com/accounts/1948205 (eu)
+* Make sure the examples/server/main.go example program runs, checking to make sure the data appears in the New Relic UI.
+* Confirm that `go test -bench=. ./...` - benchmarks do not show regressions. Put benchmark results in the release GitHub issue.
+* Update README.md and http://docs.newrelic.com to reflect any changes in this release.
+
+### Final Release PR ###
+* Changelog
     * Add a new section header to the top of [CHANGELOG.md](https://github.com/newrelic/go-agent/blob/master/CHANGELOG.md)
-    * Go over the release notes with the PM
+    * Go over these release notes with your Product Manager and have them make changes/corrections to the PR.
+* Change the number in exporter.go:
+    * Example `version          = "0.1.0"`
+* Review and merge the PR into `master`
 
-4. Open a pull request from the `develop` branch into `master`
-    * Ensure that the tests all pass
-    * Merge the PR into `master`
+### Link Check ###
+* Check all of the links in the changelog and godocs.  While they should all have been tested if possible before, some links can't be tested until you have published to GitHub.  
 
-3. Once the version change has been merged, tag the commit with the prefix "v"
+### Tag ###
+* Tag that last commit with the prefix "v"
     * Example:  `git tag v1.0.0 9191db2`
-    * If a new integration package was release or if one was updated, tag it as well: `git tag v3/integrations/nrelasticsearch-v7/v1.0.0`
-      * You can check which integrations need to be released with a git command like this: `git diff --name-only v3.1.0... | grep -v test`
-
-4. Push the release tag
+* Push the release tag
     * Example: `git push --tags`
 
-5. Check all of the links in the changelog and godocs.  While they should all have been tested if possible before, some links can't be tested until you have published to GitHub.  
-    * If you find broken links, **DO NOT** just update the links & change commit that the release tag points to - this will break the checksum for the release. Instead, you will need to do a new release with the fixes.
+### GitHub Release ###
+* Add the release notes to the GitHub release. Go to [Releases > Draft a new release](https://github.com/newrelic/go-agent/releases/new), put in the release notes, and mark it with the tag for the release.
 
-6. Add the release notes to the GitHub release. Go to [Releases > Draft a new release](https://github.com/newrelic/go-agent/releases/new), put in the release notes, and mark it with the tag for the release.
+### Cleanup ###
+* Check to make sure any documentation changes associated with the PRs are released to the public.
+* Close all public PRs that have just been released.
 
-7. Add the release notes to the New Relic documentation site:
-    * find or check out the [docs-website repository](https://github.com/newrelic/docs-website).
-    * copy the previous version's release notes file to a new file. You'll see the files in `/src/content/docs/release-notes/agent-release-notes/go-release-notes/`. Name it appropriately. For example, to release the v3.11.0 agent, we copied the go-agent-3100.mdx file to a new go-agent-3110.mdx file.
-    * edit the new file, changing the version number in the metadata at the top, and replacing the content below with the new Release Notes markdown text.
-    * Commit changes to a new branch and make a PR: 
-      * `git co -b go-agent-release-v<version_number>`
-      * `git add <the_new_file>`
-      * `git commit -m "Release notes for Go Agent v<version_number>"`
-      * `git push <your remote> go-agent-release-v<version_number>`
-      * Open up a new PR using the browser link that git provides. Follow the instructions given to you in the Documentation team's PR template.
-    * **NOTE!** Github relative links won't work on the docs site, so check the links!
+### Brag ###
+* Announce the release in #go-agent and @opentelemetry slack rooms to accrue all the emojis.
+* Communicate bug fixes and new features to the customers who have requested them. Go through support tickets, GitHub Issues, etc. and let people know to try the new agent to fix their troubles. Make sure your Product Manager does this too, they may have had requests you don't know about.
 
-8. Send an email to `agent-releases@newrelic.com` with the release notes and the release number.
-    * **NOTE!** Github relative links won't work on in the email!
-
-9. Close all public PRs that have just been released!
-
-10. Are there new docs staged? (use [the content search for look *Hold for Release* documents](https://docs.newrelic.com/admin/content))  If so tell the `#documentation` `@hero` to release the docs!
-
-11. Update [Angler](https://source.datanerd.us/agents/angler) to include the new supportability metric for the newly released version of the agent.
-
-12. Update RPM agent versions:
-    * [prod](https://rpm-admin.newrelic.com/admin/system_configurations/327/edit)
-    * [staging](https://staging-rpm-admin.newrelic.com/admin/system_configurations/415/edit)
-    * [eu](https://rpm-admin.eu.newrelic.com/admin/system_configurations/327/edit)
-
-13. Announce the release in #go-agent slack room to accrue all the emojis.
-
-14. Communicate bug fixes and new features to the customers who have requested them. Go through support tickets, GitHub Issues, etc. and let people know to try the new agent to fix their troubles. Make sure your Product Manager does this too -- they may have work to do regarding this as well.
-
-15. Monitor use of the new agent using the [Go Agent Angler dashboard](https://insights.newrelic.com/accounts/33/dashboards/841453?query=SELECT%20uniqueCount(account_id)%20from%20Supportability%20where%20name%20like%20%27Supportability%2FGo%2FVersion%2F%25%27%20FACET%20name%20limit%201000&source_id=33).
-
+### Monitor Use ###
+* TODO: figure out the best way to monitor usage.
