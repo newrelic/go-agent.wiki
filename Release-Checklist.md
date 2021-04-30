@@ -2,6 +2,8 @@
 
 ## Checklist Steps
 
+0. Draft proposed release notes for product manager to review and revise.
+
 1. Is the agent ready for release?
     * agent and new functionality has been tested against production, staging, and the EU
       * https://rpm.newrelic.com/accounts/33 (prod) and https://staging.newrelic.com/accounts/10080233/applications (staging) and https://rpm.newrelic.com/accounts/2280439 or https://rpm.eu.newrelic.com/accounts/1948205 (eu) are recommended
