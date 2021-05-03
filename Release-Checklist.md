@@ -39,7 +39,7 @@
 
 7. Add the release notes to the New Relic documentation site:
     * find or check out the [docs-website repository](https://github.com/newrelic/docs-website).
-    * copy the previous version's release notes file to a new file. You'll see the files in `/src/content/docs/release-notes/agent-release-notes/go-release-notes/`. Name it appropriately. For example, to release the v3.11.0 agent, we copied the go-agent-3100.mdx file to a new go-agent-3110.mdx file.
+    * copy the previous version's release notes file to a new file. You'll see the files in `/src/content/docs/release-notes/agent-release-notes/go-release-notes/`. Name it appropriately. For example, to release the v3.13.0 agent, copy the go-agent-3-12-0.mdx file to a new go-agent-3-13-0.mdx file.
     * edit the new file, changing the version number in the metadata at the top, and replacing the content below with the new Release Notes markdown text.
     * Commit changes to a new branch and make a PR: 
       * `git co -b go-agent-release-v<version_number>`
@@ -49,12 +49,12 @@
       * Open up a new PR using the browser link that git provides. Follow the instructions given to you in the Documentation team's PR template.
     * **NOTE!** Github relative links won't work on the docs site, so check the links!
 
-8. Send an email to `agent-releases@newrelic.com` with the release notes and the release number.
+8. Send an email to `agent-releases@newrelic.com` with the release notes and the release number. Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
     * **NOTE!** Github relative links won't work on in the email!
 
 9. Close all public PRs that have just been released!
 
-10. Are there new docs staged? (use [the content search for look *Hold for Release* documents](https://docs.newrelic.com/admin/content))  If so tell the `#documentation` `@hero` to release the docs!
+10. Communicate with the Docs team, giving them the PR links for the agent release notes and for any documentation changes for this release. Contact the `#documentation` `@hero` to release these docs.
 
 11. Update [Angler](https://source.datanerd.us/agents/angler) to include the new supportability metric for the newly released version of the agent.
 
@@ -63,7 +63,7 @@
     * [staging](https://staging-rpm-admin.newrelic.com/admin/system_configurations/415/edit)
     * [eu](https://rpm-admin.eu.newrelic.com/admin/system_configurations/327/edit)
 
-13. Announce the release in #go-agent slack room to accrue all the emojis.
+13. Announce the release in #go-agent slack room to accrue all the emojis.n Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
 
 14. Communicate bug fixes and new features to the customers who have requested them. Go through support tickets, GitHub Issues, etc. and let people know to try the new agent to fix their troubles. Make sure your Product Manager does this too -- they may have work to do regarding this as well.
 
