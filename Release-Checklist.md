@@ -6,7 +6,7 @@
 
 1. Is the agent ready for release?
     * agent and new functionality has been tested against production, staging, and the EU
-      * https://rpm.newrelic.com/accounts/33 (prod) and https://staging.newrelic.com/accounts/10080233/applications (staging) and https://rpm.newrelic.com/accounts/2280439 or https://rpm.eu.newrelic.com/accounts/1948205 (eu) are recommended
+      * [Production](https://rpm.newrelic.com/accounts/33) and [Staging](https://staging-one.newrelic.com/launcher/api-keys-ui.launcher?platform[accountId]=432507&launcher=eyJuZXJkbGV0SWQiOiJhcGkta2V5cy11aS5ob21lIiwiYWNjb3VudElkIjo0MzI1MDd9&pane=eyJuZXJkbGV0SWQiOiJhcGkta2V5cy11aS5ob21lIn0=) and [EU](https://rpm.newrelic.com/accounts/2280439) or ([alternative EU account](https://rpm.eu.newrelic.com/accounts/1948205) are recommended)
       * be sure to save notes somewhere of the results of this testing, this way we can go back and review it later if there is an issue with the release
     * example program runs
       * checking that data appears in the UI wouldn't hurt!
