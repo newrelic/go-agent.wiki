@@ -5,17 +5,16 @@
 0. Draft proposed release notes for product manager to review and revise.
 
 1. Is the agent ready for release?
-    * agent and new functionality has been tested against production, staging, and the EU
+    * agent and new functionality has been tested against production, staging, and the EU. This can be done quickly by using [the test-regions tool](https://source.datanerd.us/go-agent/go-agent-testing/tree/master/go-agent/misc/test-regions) in GitHub Enterprise.
       * [Production](https://rpm.newrelic.com/accounts/33) and [Staging](https://staging-one.newrelic.com/launcher/api-keys-ui.launcher?platform[accountId]=432507&launcher=eyJuZXJkbGV0SWQiOiJhcGkta2V5cy11aS5ob21lIiwiYWNjb3VudElkIjo0MzI1MDd9&pane=eyJuZXJkbGV0SWQiOiJhcGkta2V5cy11aS5ob21lIn0=) and [EU](https://rpm.newrelic.com/accounts/2280439) or ([alternative EU account](https://rpm.eu.newrelic.com/accounts/1948205) are recommended)
       * be sure to save notes somewhere of the results of this testing, this way we can go back and review it later if there is an issue with the release
-    * example program runs
-      * checking that data appears in the UI wouldn't hurt!
+      * example program runs and displays data in the UI
     * `go test -bench=. ./...` - benchmarks do not show regressions
-    * Make sure to update the Guide.md, README.md, and docs.newrelic.com for the work you've done.
+    * Make sure to update the GUIDE.md, README.md, and docs.newrelic.com for the work you've done.
       * New integrations should be added to [Go agent compatibility and requirements](https://docs.newrelic.com/docs/agents/go-agent/get-started/go-agent-compatibility-requirements) and the [README.md](https://github.com/newrelic/go-agent/blob/master/README.md#integrations)
     * Ensure that any releases of integration packages are noted in the [CHANGELOG.md](https://github.com/newrelic/go-agent/blob/master/CHANGELOG.md) (to avoid running into issues like [this one](https://github.com/newrelic/go-agent/issues/140)
 
-2. Create, review, and merge a branch into the `develop` branch with these version changes:
+2. Create, review, and merge a commit into the `develop` branch with these version changes:
     * Change the version in [version.go](https://github.com/newrelic/go-agent/blob/master/v3/newrelic/version.go)
     * Add a new section header to the top of [CHANGELOG.md](https://github.com/newrelic/go-agent/blob/master/CHANGELOG.md)
     * Go over the release notes with the PM
