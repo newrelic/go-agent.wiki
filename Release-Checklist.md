@@ -2,7 +2,7 @@
 
 ## Checklist Steps
 
-0. Draft proposed release notes for product manager to review and revise.
+0. Draft proposed release notes for product manager to review and revise. Use e-mail, IM, a GitHub PR, anything to let them know they need to review and acknowledge.
 
 1. Is the agent ready for release?
     * agent and new functionality has been tested against production, staging, and the EU. This can be done quickly by using [the test-regions tool](https://source.datanerd.us/go-agent/go-agent-testing/tree/master/go-agent/misc/test-regions) in GitHub Enterprise.
@@ -17,7 +17,7 @@
 2. Create, review, and merge a commit into the `develop` branch with these version changes:
     * Change the version in [version.go](https://github.com/newrelic/go-agent/blob/master/v3/newrelic/version.go)
     * Add a new section header to the top of [CHANGELOG.md](https://github.com/newrelic/go-agent/blob/master/CHANGELOG.md)
-    * Go over the release notes with the PM
+    * Go over the release notes with the PM.
 
 4. Open a pull request from the `develop` branch into `master`
     * Ensure that the tests all pass
