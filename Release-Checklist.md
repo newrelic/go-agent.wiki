@@ -47,24 +47,23 @@
       * `git push <your remote> go-agent-release-v<version_number>`
       * Open up a new PR using the browser link that git provides. Follow the instructions given to you in the Documentation team's PR template.
     * **NOTE!** Github relative links won't work on the docs site, so check the links!
+    * Contact the `#documentation` `@hero` to release these docs.
 
 8. Send an email to `agent-releases@newrelic.com` with the release notes and the release number. Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
     * **NOTE!** Github relative links won't work on in the email!
 
 9. Close all public PRs that have just been released!
 
-10. Communicate with the Docs team, giving them the PR links for the agent release notes and for any documentation changes for this release. Contact the `#documentation` `@hero` to release these docs.
+10. Update [Angler](https://source.datanerd.us/agents/angler) to include the new supportability metric for the newly released version of the agent.
 
-11. Update [Angler](https://source.datanerd.us/agents/angler) to include the new supportability metric for the newly released version of the agent.
-
-12. Update RPM agent versions:
+11. Update RPM agent versions:
     * [prod](https://rpm-admin.newrelic.com/admin/system_configurations/327/edit)
     * [staging](https://staging-rpm-admin.newrelic.com/admin/system_configurations/415/edit)
     * [eu](https://rpm-admin.eu.newrelic.com/admin/system_configurations/327/edit)
 
-13. Announce the release in #go-agent slack room to accrue all the emojis.n Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
+12. Announce the release in #go-agent slack room to accrue all the emojis.n Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
 
-14. Communicate bug fixes and new features to the customers who have requested them. Go through support tickets, GitHub Issues, etc. and let people know to try the new agent to fix their troubles. Make sure your Product Manager does this too -- they may have work to do regarding this as well.
+13. Communicate bug fixes and new features to the customers who have requested them. Go through support tickets, GitHub Issues, etc. and let people know to try the new agent to fix their troubles. Make sure your Product Manager does this too -- they may have work to do regarding this as well.
 
-15. Monitor use of the new agent using the [Go Agent Angler dashboard](https://insights.newrelic.com/accounts/33/dashboards/841453?query=SELECT%20uniqueCount(account_id)%20from%20Supportability%20where%20name%20like%20%27Supportability%2FGo%2FVersion%2F%25%27%20FACET%20name%20limit%201000&source_id=33).
+14. Monitor use of the new agent using the [Go Agent Angler dashboard](https://insights.newrelic.com/accounts/33/dashboards/841453?query=SELECT%20uniqueCount(account_id)%20from%20Supportability%20where%20name%20like%20%27Supportability%2FGo%2FVersion%2F%25%27%20FACET%20name%20limit%201000&source_id=33).
 
