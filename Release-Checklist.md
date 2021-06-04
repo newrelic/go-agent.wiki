@@ -61,7 +61,7 @@
     * [staging](https://staging-rpm-admin.newrelic.com/admin/system_configurations/415/edit)
     * [eu](https://rpm-admin.eu.newrelic.com/admin/system_configurations/327/edit)
 
-12. Announce the release in #go-agent slack room to accrue all the emojis.n Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
+12. Announce the release in #go-agent and #gts-go Slack roosm to accrue all the emojis. Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
 
 13. Communicate bug fixes and new features to the customers who have requested them. Go through support tickets, GitHub Issues, etc. and let people know to try the new agent to fix their troubles. Make sure your Product Manager does this too -- they may have work to do regarding this as well.
 
