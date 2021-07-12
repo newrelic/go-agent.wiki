@@ -1,5 +1,7 @@
 # Release Checklist
 
+It is important to perform the following steps as a pair so there are two brains watching each step, since there is the potential for a misstep that can be messy to correct after the fact.
+
 ## Checklist Steps
 
 0. Draft proposed release notes for product manager to review and revise. Use e-mail, IM, a GitHub PR, anything to let them know they need to review and acknowledge.
