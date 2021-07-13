@@ -67,5 +67,7 @@ It is important to perform the following steps as a pair so there are two brains
 
 13. Communicate bug fixes and new features to the customers who have requested them. Go through support tickets, GitHub Issues, etc. and let people know to try the new agent to fix their troubles. Make sure your Product Manager does this too -- they may have work to do regarding this as well.
 
-14. Monitor use of the new agent using the [Go Agent Angler dashboard](https://insights.newrelic.com/accounts/33/dashboards/841453?query=SELECT%20uniqueCount(account_id)%20from%20Supportability%20where%20name%20like%20%27Supportability%2FGo%2FVersion%2F%25%27%20FACET%20name%20limit%201000&source_id=33).
+14. Ensure that any documentation changes have made it to pkg.go.dev. If you perform a `go mod download`, pkg.go.dev will see this and attempt to refresh its cache of godocs.
+
+15. Monitor use of the new agent using the [Go Agent Angler dashboard](https://insights.newrelic.com/accounts/33/dashboards/841453?query=SELECT%20uniqueCount(account_id)%20from%20Supportability%20where%20name%20like%20%27Supportability%2FGo%2FVersion%2F%25%27%20FACET%20name%20limit%201000&source_id=33).
 
