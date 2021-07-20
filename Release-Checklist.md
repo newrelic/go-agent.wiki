@@ -64,7 +64,7 @@ It is important to perform the following steps as a pair so there are two brains
     * [staging](https://staging-rpm-admin.newrelic.com/admin/system_configurations/415/edit)
     * [eu](https://rpm-admin.eu.newrelic.com/admin/system_configurations/327/edit)
 
-12. Announce the release in #go-agent and #gts-go Slack roosm to accrue all the emojis. Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
+12. Announce the release in #go-agent and #gts-go Slack room to accrue all the emojis. Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
 
 ## Post-Release Activities
 
