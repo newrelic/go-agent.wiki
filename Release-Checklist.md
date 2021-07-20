@@ -22,6 +22,7 @@ It is important to perform the following steps as a pair so there are two brains
     * Go over the release notes with the PM.
 
 4. Open a pull request from the `develop` branch into `master`
+    * Use this format for the name: "Release 3.14.1"
     * Ensure that the tests all pass
     * Merge the PR into `master`
 
