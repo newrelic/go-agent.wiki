@@ -50,7 +50,7 @@ It is important to perform the following steps as a pair so there are two brains
       * `git push <your remote> go-agent-release-v<version_number>`
       * Open up a new PR using the browser link that git provides. Follow the instructions given to you in the Documentation team's PR template.
     * **NOTE!** Github relative links won't work on the docs site, so check the links!
-    * Contact the `#documentation` `@hero` to release these docs.
+    * Contact the `#help-documentation` `@hero` to release these docs.
 
 8. Send an email to `agent-releases@newrelic.com` with the release notes and the release number. Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
     * **NOTE!** Github relative links won't work on in the email!
