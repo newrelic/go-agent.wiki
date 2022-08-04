@@ -4,7 +4,7 @@ It is important to perform the following steps as a pair so there are two brains
 
 ## Checklist Steps
 
-0. Draft proposed release notes for product manager to review and revise. Use e-mail, IM, a GitHub PR, anything to let them know they need to review and acknowledge.
+0. Draft proposed release notes for product manager to review and revise. Use e-mail, IM, a GitHub PR, anything to let them know they need to review and acknowledge. Be sure to check which will be the oldest supported agent release and update the release notes to mention that.
 
 1. Is the agent ready for release?
     * agent and new functionality has been tested against production, staging, and the EU. This can be done quickly by using [the test-regions tool](https://source.datanerd.us/go-agent/go-agent-testing/tree/master/go-agent/misc/test-regions) in GitHub Enterprise.
@@ -43,6 +43,7 @@ It is important to perform the following steps as a pair so there are two brains
     * find or check out the [docs-website repository](https://github.com/newrelic/docs-website).
     * copy the previous version's release notes file to a new file. You'll see the files in `/src/content/docs/release-notes/agent-release-notes/go-release-notes/`. Name it appropriately. For example, to release the v3.13.0 agent, copy the go-agent-3-12-0.mdx file to a new go-agent-3-13-0.mdx file.
     * edit the new file, changing the version number in the metadata at the top, and replacing the content below with the new Release Notes markdown text.
+    * also update the [EOL policy page](https://docs.newrelic.com/docs/apm/agents/go-agent/get-started/go-agent-eol-policy)
     * Commit changes to a new branch and make a PR: 
       * `git co -b go-agent-release-v<version_number>`
       * `git add <the_new_file>`
