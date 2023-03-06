@@ -42,7 +42,11 @@ It is important to perform the following steps as a pair so there are two brains
 7. Add the release notes to the New Relic documentation site:
     * find or check out the [docs-website repository](https://github.com/newrelic/docs-website).
     * copy the previous version's release notes file to a new file. You'll see the files in `/src/content/docs/release-notes/agent-release-notes/go-release-notes/`. Name it appropriately. For example, to release the v3.13.0 agent, copy the go-agent-3-12-0.mdx file to a new go-agent-3-13-0.mdx file.
-    * edit the new file, changing the version number in the metadata at the top, and replacing the content below with the new Release Notes markdown text.
+    * edit the new file, changing the version number in the metadata at the top, and replacing the content below with the new Release Notes markdown text. Make sure to add any feature/bug/security related changes to the metadata at the top as well in the following format. Strings in each category should be a brief 1-2 sentence summary of the changes implemented for the release.
+      * features: ["Feature 1", "Feature 2"]
+      * bugs: []
+      * security: ["Security Update 1"]
+
     * also update the [EOL policy page](https://docs.newrelic.com/docs/apm/agents/go-agent/get-started/go-agent-eol-policy)
     * Commit changes to a new branch and make a PR: 
       * `git co -b go-agent-release-v<version_number>`
