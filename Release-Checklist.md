@@ -66,9 +66,9 @@ It is important to perform the following steps as a pair so there are two brains
     * Have someone on our team approve your PR, then merge it yourself.
 
 11. Update RPM agent versions:
-    * [prod](https://rpm-admin.newrelic.com/admin/system_configurations/327/edit)
-    * [staging](https://staging-rpm-admin.newrelic.com/admin/system_configurations/415/edit)
-    * [eu](https://rpm-admin.eu.newrelic.com/admin/system_configurations/327/edit)
+    * [prod](https://rpm-admin.service.newrelic.com/admin/system_configurations/327/edit)
+    * [staging](https://rpm-admin.staging-service.newrelic.com/admin/system_configurations/415/edit)
+    * [eu](https://rpm-admin.service.eu.newrelic.com/admin/system_configurations/327/edit)
 
 12. Announce the release in #go-agent and #gts-go Slack room to accrue all the emojis. Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
 
