@@ -20,6 +20,7 @@ It is important to perform the following steps as a pair so there are two brains
     * Change the version in [version.go](https://github.com/newrelic/go-agent/blob/master/v3/newrelic/version.go)
     * Add a new section header to the top of [CHANGELOG.md](https://github.com/newrelic/go-agent/blob/master/CHANGELOG.md)
     * Go over the release notes with the PM.
+    * Verify that the indirects in `go.mod` files are automatically filtered out before the final commit, after all tests have completed.
 
 4. Open a pull request from the `develop` branch into `master`
     * Use this format for the name: "Release 3.14.1"
