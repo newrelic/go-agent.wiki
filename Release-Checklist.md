@@ -49,7 +49,7 @@ It is important to perform the following steps as a pair so there are two brains
       * bugs: []
       * security: ["Security Update 1"]
 
-    * also update the [EOL policy page](https://docs.newrelic.com/docs/apm/agents/go-agent/get-started/go-agent-eol-policy)
+    * The [EOL policy page](https://docs.newrelic.com/docs/apm/agents/go-agent/get-started/go-agent-eol-policy) is now automated.
     * Commit changes to a new branch and make a PR: 
       * `git co -b go-agent-release-v<version_number>`
       * `git add <the_new_file>`
