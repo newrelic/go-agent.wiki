@@ -26,7 +26,7 @@ It is important to perform the following steps as a pair so there are two brains
 4. Open a pull request from the `develop` branch into `master`
     * Use this format for the name: "Release 3.14.1"
     * Ensure that the tests all pass
-    * Merge the PR into `master`
+    * Merge the PR into `master` (DO NOT SQUASH & MERGE)
 
 3. Once the version change has been merged, tag the commit with the prefix "v"
     * Example:  `git tag v1.0.0 9191db2`
