@@ -3,3 +3,4 @@
 * Delete your local master branch (`git branch -D master`)
 * Create a new local master branch at the previous tag commit (`git branch -b master`)
 * Run `git push github master --force`
+* Retract the release in our go.mod
