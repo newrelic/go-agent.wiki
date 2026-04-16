@@ -64,10 +64,7 @@ It is important to perform the following steps as a pair so there are two brains
 
 9. Close all public PRs that have just been released!
 
-10. Update [Angler](https://source.datanerd.us/agents/angler) to include the new supportability metric for the newly released version of the agent.
-    * Have someone on our team approve your PR, then merge it yourself.
-
-11. Announce the release in #go-agent and #gts-go Slack room to accrue all the emojis. Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
+10. Announce the release in #go-agent and #gts-go Slack room to accrue all the emojis. Copy the GitHub's HTML that it produced from your markdown version to facilitate easy pasting.
 
 ## Post-Release Activities
 
