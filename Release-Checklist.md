@@ -12,6 +12,7 @@ It is important to perform the following steps as a pair so there are two brains
       * be sure to save notes somewhere of the results of this testing, this way we can go back and review it later if there is an issue with the release
       * example program runs and displays data in the UI
     * `go test -bench=. ./...` - benchmarks do not show regressions
+    * Run performance and data volume comparison metrics as per internal documentation and processes.
     * Be sure to include `-race` to detect potential race conditions.
     * Make sure to update the GUIDE.md, README.md, and docs.newrelic.com for the work you've done.
       * New integrations should be added to [Go agent compatibility and requirements](https://docs.newrelic.com/docs/agents/go-agent/get-started/go-agent-compatibility-requirements) and the [README.md](https://github.com/newrelic/go-agent/blob/master/README.md#integrations)
